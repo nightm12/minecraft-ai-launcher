@@ -1,0 +1,3 @@
+sr createcustom miku https://example.com/skin.png slim
+skin set miku Miku
+sr applyskin Miku

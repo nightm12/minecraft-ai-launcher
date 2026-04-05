@@ -1,0 +1,10 @@
+{
+  "name": "Miku",
+  "model": {
+    "api": "openai",
+    "model": "gemini-3.1-pro-preview",
+    "url": "https://your-openai-compatible-endpoint.example/v1"
+  },
+  "speak_model": "google/gemini-2.5-flash-preview-tts/Kore",
+  "cooldown": 6000
+}

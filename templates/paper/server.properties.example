@@ -1,0 +1,13 @@
+server-ip=127.0.0.1
+server-port=25565
+online-mode=false
+motd=Minecraft AI Launcher Local Server
+gamemode=survival
+difficulty=easy
+pvp=true
+max-players=10
+spawn-protection=0
+view-distance=10
+simulation-distance=10
+white-list=false
+enforce-secure-profile=false

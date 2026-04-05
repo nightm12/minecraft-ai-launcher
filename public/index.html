@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minecraft AI Launcher</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="ambient ambient-a"></div>
+      <div class="ambient ambient-b"></div>
+      <div class="ambient ambient-c"></div>
+
+      <section class="hero-stage">
+        <div class="hero-canvas"></div>
+        <div class="hero-overlay"></div>
+
+        <header class="hero-nav">
+          <div class="nav-brand">
+            <span class="nav-mark">01</span>
+            <span data-i18n="brandWordmark">Minecraft AI Launcher</span>
+          </div>
+          <nav class="nav-links">
+            <button type="button" class="nav-link" data-scroll-target="launchPad" data-i18n="navLaunch">Launch</button>
+            <button type="button" class="nav-link" data-scroll-target="runtimePanel" data-i18n="navRuntime">Runtime</button>
+            <button type="button" class="nav-link" data-scroll-target="logsPanel" data-i18n="navLogs">Logs</button>
+            <button type="button" class="nav-link" data-scroll-target="guidePanel" data-i18n="navGuide">Guide</button>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+          </div>
+        </header>
+
+        <div class="hero-grid">
+          <aside class="command-stage">
+            <div class="brand-chip" data-i18n="brandChip">Local launcher for Minecraft AI companions</div>
+            <div class="hero-copy">
+              <p class="eyebrow" data-i18n="eyebrow">Minecraft AI Launcher</p>
+              <h1 data-i18n="heroTitle">A cleaner control room for local Paper, Mindcraft, and AI bot setup.</h1>
+              <p class="hero-text" data-i18n="heroText">
+                Replace scattered json edits with one bilingual surface for startup, runtime, logs, and skin workflow.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button id="applyConfigBtn" class="button primary" data-i18n="applyConfig">Apply Config</button>
+              <button id="refreshBtn" class="button secondary" data-i18n="refreshState">Refresh State</button>
+            </div>
+
+            <section class="flow-panel">
+              <div class="panel-head compact">
+                <div>
+                  <p class="section-kicker" data-i18n="quickGuideKicker">Quick flow</p>
+                  <h2 data-i18n="quickGuideTitle">Start in four moves</h2>
+                </div>
+              </div>
+              <ol class="flow-list">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <strong data-i18n="flow1Title">Apply config</strong>
+                    <p data-i18n="flow1Body">Save local settings into Paper and Mindcraft files.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <strong data-i18n="flow2Title">Start Paper</strong>
+                    <p data-i18n="flow2Body">Open your local server and keep the console alive.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <strong data-i18n="flow3Title">Join Minecraft</strong>
+                    <p data-i18n="flow3Body">Connect to the local server address shown above.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>04</span>
+                  <div>
+                    <strong data-i18n="flow4Title">Start Mindcraft</strong>
+                    <p data-i18n="flow4Body">Wait for your bot to join, then chat normally in game.</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </aside>
+
+          <aside class="hero-intel">
+            <div class="hero-intel-top">
+              <div class="time-stack">
+                <span data-i18n="heroTimeLabel">Local system</span>
+                <strong id="heroClock">--:--</strong>
+              </div>
+              <div class="hero-badge" data-i18n="heroBadge">Local-first control room</div>
+            </div>
+
+            <div class="status-stack">
+              <article class="status-card dominant">
+                <span class="status-label" data-i18n="serverCardLabel">Local server</span>
+                <strong id="serverAddressStat">127.0.0.1:25565</strong>
+                <p data-i18n="serverCardBody">Use this address inside Minecraft multiplayer after Paper starts.</p>
+              </article>
+              <article class="status-card">
+                <span class="status-label" data-i18n="paperCardLabel">Paper runtime</span>
+                <strong id="paperStatus">Idle</strong>
+                <p id="paperMeta">idle</p>
+              </article>
+              <article class="status-card">
+                <span class="status-label" data-i18n="mindcraftCardLabel">Mindcraft runtime</span>
+                <strong id="mindcraftStatus">Idle</strong>
+                <p id="mindcraftMeta">idle</p>
+              </article>
+            </div>
+
+            <div class="hero-note">
+              <p class="section-kicker" data-i18n="heroQuoteLabel">Focus</p>
+              <p data-i18n="heroQuote">
+                Design it like a poster, run it like a tool. Full-screen atmosphere on top, practical launch workflow below.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <section class="topbar glass-panel" id="launchPad">
+          <div class="topbar-copy">
+            <p class="section-kicker" data-i18n="controlKicker">Control room</p>
+            <h2 data-i18n="controlTitle">One place for config, launch, logs, and skin commands</h2>
+            <p data-i18n="controlBody">
+              Built for local-first setup. Secrets stay on your machine and write into runtime files only when you apply.
+            </p>
+          </div>
+        </section>
+
+        <section class="workspace-grid">
+          <div class="stack-column">
+            <section class="glass-panel form-panel" id="runtimePanel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker" data-i18n="pathsKicker">Paths</p>
+                  <h3 data-i18n="pathsTitle">Runtime paths</h3>
+                </div>
+                <p class="panel-note" data-i18n="pathsNote">Point the launcher to your Paper and Mindcraft folders.</p>
+              </div>
+
+              <div class="field-grid">
+                <label class="field">
+                  <span data-i18n="paperDirLabel">Paper directory</span>
+                  <input id="paperDir" />
+                </label>
+                <label class="field">
+                  <span data-i18n="paperStartScriptLabel">Paper start script</span>
+                  <input id="paperStartScript" />
+                </label>
+                <label class="field">
+                  <span data-i18n="mindcraftDirLabel">Mindcraft directory</span>
+                  <input id="mindcraftDir" />
+                </label>
+                <label class="field">
+                  <span data-i18n="mindcraftStartScriptLabel">Mindcraft start script</span>
+                  <input id="mindcraftStartScript" />
+                </label>
+                <label class="field">
+                  <span data-i18n="serverAddressLabel">Server address</span>
+                  <input id="serverAddress" />
+                </label>
+                <label class="field">
+                  <span data-i18n="botNameLabel">Bot name</span>
+                  <input id="botName" />
+                </label>
+              </div>
+            </section>
+
+            <section class="glass-panel form-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker" data-i18n="modelKicker">Model</p>
+                  <h3 data-i18n="modelTitle">Provider, key, and behavior</h3>
+                </div>
+                <p class="panel-note" data-i18n="modelNote">Supports OpenAI-compatible endpoints and local-only secret storage.</p>
+              </div>
+
+              <div class="field-grid">
+                <label class="field field-full">
+                  <span data-i18n="endpointLabel">Endpoint</span>
+                  <input
+                    id="endpoint"
+                    data-i18n-placeholder="endpointPlaceholder"
+                    placeholder="https://your-openai-compatible-endpoint.example/v1"
+                  />
+                </label>
+                <label class="field">
+                  <span data-i18n="modelNameLabel">Model name</span>
+                  <input id="modelName" />
+                </label>
+                <label class="field">
+                  <span data-i18n="apiKeyFieldLabel">API key field</span>
+                  <input id="apiKeyField" />
+                </label>
+                <label class="field">
+                  <span data-i18n="apiKeyLabel">API key</span>
+                  <input id="apiKey" type="password" />
+                </label>
+                <label class="field">
+                  <span data-i18n="cooldownLabel">Cooldown ms</span>
+                  <input id="cooldownMs" type="number" />
+                </label>
+                <label class="field">
+                  <span data-i18n="skinProfileNameLabel">Skin profile name</span>
+                  <input id="skinProfileName" />
+                </label>
+                <label class="field field-full">
+                  <span data-i18n="skinUrlLabel">Skin URL</span>
+                  <input id="skinUrl" />
+                </label>
+              </div>
+
+              <div class="toggle-grid">
+                <label class="toggle">
+                  <input id="speak" type="checkbox" />
+                  <span data-i18n="toggleSpeak">Enable voice</span>
+                </label>
+                <label class="toggle">
+                  <input id="allowInsecureCoding" type="checkbox" />
+                  <span data-i18n="toggleCoding">Enable building and code actions</span>
+                </label>
+                <label class="toggle">
+                  <input id="allowVision" type="checkbox" />
+                  <span data-i18n="toggleVision">Enable vision</span>
+                </label>
+                <label class="toggle">
+                  <input id="narrateBehavior" type="checkbox" />
+                  <span data-i18n="toggleNarrate">Narrate behavior</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="glass-panel run-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker" data-i18n="actionsKicker">Actions</p>
+                  <h3 data-i18n="actionsTitle">Launch sequence</h3>
+                </div>
+                <p class="panel-note" data-i18n="actionsNote">Run the local server first, then launch the bot.</p>
+              </div>
+              <div class="action-grid">
+                <button id="startPaperBtn" class="button action-main" data-i18n="startPaper">Start Paper</button>
+                <button id="stopPaperBtn" class="button secondary" data-i18n="stopPaper">Stop Paper</button>
+                <button id="startMindcraftBtn" class="button action-alt" data-i18n="startMindcraft">Start Mindcraft</button>
+                <button id="stopMindcraftBtn" class="button secondary" data-i18n="stopMindcraft">Stop Mindcraft</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="stack-column">
+            <section class="glass-panel logs-panel" id="logsPanel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker" data-i18n="logsKicker">Live logs</p>
+                  <h3 data-i18n="logsTitle">Read Paper and Mindcraft output here</h3>
+                </div>
+                <p class="panel-note" data-i18n="logsNote">Use this view first when you hit rate limits, startup issues, or skin problems.</p>
+              </div>
+
+              <div class="log-stack">
+                <article class="log-card">
+                  <div class="log-headline">
+                    <strong>Paper</strong>
+                    <span id="paperMetaDuplicate">idle</span>
+                  </div>
+                  <pre id="paperLogs"></pre>
+                </article>
+                <article class="log-card">
+                  <div class="log-headline">
+                    <strong>Mindcraft</strong>
+                    <span id="mindcraftMetaDuplicate">idle</span>
+                  </div>
+                  <pre id="mindcraftLogs"></pre>
+                </article>
+              </div>
+            </section>
+
+            <section class="glass-panel guide-panel" id="guidePanel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker" data-i18n="guideKicker">Guide</p>
+                  <h3 data-i18n="guideTitle">Skin and beginner notes</h3>
+                </div>
+              </div>
+
+              <div class="guide-blocks">
+                <article class="guide-card">
+                  <strong data-i18n="guideSkinTitle">Set a skin from the Paper console</strong>
+                  <pre>sr createcustom miku https://example.com/skin.png slim
+skin set miku Miku
+sr applyskin Miku</pre>
+                </article>
+                <article class="guide-card">
+                  <strong data-i18n="guideRateTitle">Avoid disconnect loops</strong>
+                  <p data-i18n="guideRateBody">
+                    Leave a few seconds between prompts, avoid spamming plugin commands in public chat, and keep one bot active while testing.
+                  </p>
+                </article>
+                <article class="guide-card">
+                  <strong data-i18n="guideOpenSourceTitle">Safe for open source</strong>
+                  <p data-i18n="guideOpenSourceBody">
+                    Never commit real API keys, personal logs, private endpoints, or world files into a public repository.
+                  </p>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
